@@ -1,0 +1,25 @@
+{
+  "signals": [
+    {
+      "signal_type": "contract_mismatch",
+      "confidence": 0.85,
+      "details": {
+        "tool": "api_connector",
+        "mismatch_field": "user_id",
+        "expected": "string",
+        "actual": "null"
+      },
+      "source": "contract_linter"
+    },
+    {
+      "signal_type": "tool_execution_diff",
+      "confidence": 0.72,
+      "details": {
+        "tool": "web_search",
+        "expected_output": {"type": "object", "required": ["results"]},
+        "actual_output": {"error": "timeout"}
+      },
+      "source": "replay_validator"
+    }
+  ]
+}

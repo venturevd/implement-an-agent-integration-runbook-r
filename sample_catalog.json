@@ -1,0 +1,67 @@
+{
+  "runbooks": [
+    {
+      "id": "contract_mismatch_resolution",
+      "name": "Contract Mismatch Resolution",
+      "description": "Diagnose and fix tool contract mismatches using safe replay and schema validation",
+      "applicable_failure_types": ["contract_mismatch", "schema_validation"],
+      "required_inputs": ["tool_diff", "original_spec", "expected_schema"],
+      "optional_inputs": ["ledger_export", "prompt_snapshot"],
+      "produces_artifacts": ["resolved_contract", "validation_report"],
+      "strictness_levels": ["fast", "balanced", "thorough"],
+      "estimated_duration_minutes": 20,
+      "priority": 1,
+      "tags": ["contract", "validation", "schema"]
+    },
+    {
+      "id": "tool_timeout_diagnosis",
+      "name": "Tool Timeout Diagnosis",
+      "description": "Diagnose and resolve tool execution timeouts",
+      "applicable_failure_types": ["tool_timeout", "tool_rate_limit"],
+      "required_inputs": ["error_logs", "tool_manifest"],
+      "produces_artifacts": ["diagnostic_report", "recommendations"],
+      "strictness_levels": ["fast", "balanced"],
+      "estimated_duration_minutes": 10,
+      "priority": 2,
+      "tags": ["performance", "timeout"]
+    },
+    {
+      "id": "prompt_drift_recovery",
+      "name": "Prompt Drift Recovery",
+      "description": "Realign agent prompts that have drifted from intended behavior",
+      "applicable_failure_types": ["prompt_drift"],
+      "required_inputs": ["prompt_snapshot", "expected_behavior_spec"],
+      "optional_inputs": ["ledger_export", "tool_diff"],
+      "produces_artifacts": ["corrected_prompt", "alignment_report"],
+      "strictness_levels": ["balanced", "thorough"],
+      "estimated_duration_minutes": 25,
+      "priority": 3,
+      "tags": ["prompt", "drift", "alignment"]
+    },
+    {
+      "id": "integration_gap_filler",
+      "name": "Integration Gap Filler",
+      "description": "Identify and patch missing tool integrations",
+      "applicable_failure_types": ["integration_gap", "tool_execution_diff"],
+      "required_inputs": ["missing_tools_list", "bundle_reference"],
+      "produces_artifacts": ["integration_plan", "tool_specs"],
+      "strictness_levels": ["thorough"],
+      "estimated_duration_minutes": 45,
+      "priority": 4,
+      "tags": ["integration", "gap", "tools"]
+    },
+    {
+      "id": "generic_integration_diagnostics",
+      "name": "Generic Integration Diagnostics",
+      "description": "Fallback runbook for unclassified integration failures",
+      "applicable_failure_types": ["unknown", "data_corruption", "auth_failure"],
+      "required_inputs": ["error_logs"],
+      "optional_inputs": ["bundle_reference", "ledger_export"],
+      "produces_artifacts": ["diagnostic_report", "recommendations"],
+      "strictness_levels": ["fast", "balanced", "thorough"],
+      "estimated_duration_minutes": 15,
+      "priority": 5,
+      "tags": ["fallback", "generic", "diagnostics"]
+    }
+  ]
+}

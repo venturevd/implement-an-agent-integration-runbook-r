@@ -1,0 +1,14 @@
+{
+  "signals": [
+    {
+      "signal_type": "tool_timeout",
+      "confidence": 0.95,
+      "details": {
+        "tool": "web_search",
+        "duration_ms": 30000,
+        "timeout_ms": 10000
+      },
+      "source": "execution_monitor"
+    }
+  ]
+}
